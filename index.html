@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MT MODS - Los mejores hacks para Free Fire</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        :root{--primary:#ff6b2c;--secondary:#ff8c42;--accent:#00d4ff;--dark:#0a0a0f;--darker:#050508;--card:#12121a;--text:#fff;--text-muted:#8b8b9a;--success:#00ff88}
+        body{font-family:'Rajdhani',sans-serif;background:var(--darker);color:var(--text);overflow-x:hidden}
+        .bg-animation{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;background:radial-gradient(circle at 20% 80%,rgba(255,107,44,.15) 0%,transparent 50%),radial-gradient(circle at 80% 20%,rgba(0,212,255,.1) 0%,transparent 50%)}
+        header{position:fixed;top:0;width:100%;padding:1rem 5%;background:rgba(10,10,15,.95);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,107,44,.2);z-index:1000;display:flex;justify-content:space-between;align-items:center}
+        .logo{font-family:'Orbitron',sans-serif;font-size:2rem;font-weight:900;background:linear-gradient(135deg,var(--primary),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;cursor:pointer}
+        .cart-btn{background:linear-gradient(135deg,var(--primary),var(--secondary));border:none;padding:.8rem 1.5rem;border-radius:50px;color:#fff;font-family:'Rajdhani',sans-serif;font-weight:700;cursor:pointer;position:relative}
+        .cart-count{position:absolute;top:-5px;right:-5px;background:var(--accent);color:var(--dark);width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:900}
+        .landing{height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem}
+        .landing h1{font-family:'Orbitron',sans-serif;font-size:clamp(2.5rem,8vw,5rem);font-weight:900;margin-bottom:1rem;background:linear-gradient(135deg,#fff,var(--primary),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:glow 3s ease-in-out infinite alternate}
+        @keyframes glow{from{filter:drop-shadow(0 0 20px rgba(255,107,44,.5))}to{filter:drop-shadow(0 0 40px rgba(0,212,255,.5))}}
+        .landing p{font-size:1.3rem;color:var(--text-muted);max-width:600px;margin-bottom:3rem}
+        .ver-productos-btn{padding:25px 60px;font-size:1.3rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;background:linear-gradient(135deg,var(--primary),var(--secondary));border:none;color:#fff;border-radius:50px;cursor:pointer;animation:pulse 2s infinite;box-shadow:0 10px 30px rgba(255,107,44,.4)}
+        @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+        .products-list{display:none;padding:100px 5% 5rem}
+        .products-list.show{display:block;animation:fadeIn .5s}
+        @keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+        .section-title{font-family:'Orbitron',sans-serif;font-size:2.5rem;text-align:center;margin-bottom:3rem}
+        .products-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem;max-width:1200px;margin:0 auto}
+        .product-card{background:var(--card);border-radius:20px;overflow:hidden;border:2px solid rgba(255,107,44,.3);transition:all .4s;cursor:pointer}
+        .product-card:hover{transform:translateY(-10px);border-color:var(--primary);box-shadow:0 20px 40px rgba(255,107,44,.3)}
+        .product-image{width:100%;height:300px;object-fit:cover;border-bottom:2px solid rgba(255,107,44,.3)}
+        .product-info-card{padding:1.5rem;text-align:center}
+        .product-info-card h3{font-family:'Orbitron',sans-serif;font-size:1.5rem;margin-bottom:.5rem;color:var(--primary)}
+        .product-info-card p{color:var(--text-muted);margin-bottom:1rem}
+        .ver-mas-btn{padding:.8rem 2rem;background:linear-gradient(135deg,var(--primary),var(--secondary));border:none;border-radius:25px;color:#fff;font-weight:700;cursor:pointer;transition:transform .3s}
+        .ver-mas-btn:hover{transform:scale(1.1)}
+        .product-detail{display:none;padding:100px 5% 5rem}
+        .product-detail.show{display:block;animation:fadeIn .5s}
+        .back-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.5rem;background:rgba(255,255,255,.1);border:1px solid var(--primary);border-radius:25px;color:var(--text);cursor:pointer;margin-bottom:2rem;font-family:'Rajdhani',sans-serif;font-weight:700}
+        .back-btn:hover{background:var(--primary)}
+        .detail-container{max-width:1000px;margin:0 auto;background:var(--card);border-radius:30px;overflow:hidden;border:2px solid rgba(255,107,44,.3)}
+        .detail-image{width:100%;max-height:400px;object-fit:cover;border-bottom:3px solid var(--primary)}
+        .detail-content{padding:3rem}
+        .detail-header{text-align:center;margin-bottom:2rem}
+        .detail-header h2{font-family:'Orbitron',sans-serif;font-size:2.5rem;color:var(--primary);margin-bottom:1rem}
+        .detail-features{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;margin-bottom:2rem}
+        .feature-tag{background:rgba(0,212,255,.1);border:1px solid var(--accent);color:var(--accent);padding:.5rem 1rem;border-radius:20px;font-weight:600}
+        .currency-toggle{display:flex;justify-content:center;margin:2rem 0;gap:1rem}
+        .currency-btn{padding:.6rem 1.5rem;border:none;background:transparent;color:var(--text-muted);font-family:'Rajdhani',sans-serif;font-weight:700;cursor:pointer;border-radius:50px;border:1px solid rgba(255,107,44,.3)}
+        .currency-btn.active{background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;border-color:transparent}
+        .pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.5rem;margin-top:2rem}
+        .pricing-card{background:rgba(255,255,255,.05);border-radius:15px;padding:2rem;text-align:center;border:1px solid rgba(255,255,255,.1);transition:all .3s}
+        .pricing-card:hover{transform:translateY(-5px);border-color:var(--primary)}
+        .pricing-card.popular{border:2px solid var(--primary);position:relative;transform:scale(1.05)}
+        .popular-badge{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--primary),var(--secondary));padding:.3rem 1rem;border-radius:20px;font-size:.75rem;font-weight:700}
+        .plan-duration{font-size:1.3rem;font-weight:700;margin-bottom:.5rem}
+        .plan-price{font-size:2.5rem;font-weight:900;color:var(--success);margin-bottom:.3rem;font-family:'Orbitron',sans-serif}
+        .plan-converted{color:var(--text-muted);font-size:.9rem;margin-bottom:1.5rem}
+        .select-btn{width:100%;padding:1rem;background:linear-gradient(135deg,var(--primary),var(--secondary));border:none;border-radius:10px;color:#fff;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.1rem;cursor:pointer;transition:transform .3s}
+        .select-btn:hover{transform:scale(1.05)}
+        .cart-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.8);z-index:2000;opacity:0;visibility:hidden;transition:all .3s}
+        .cart-overlay.active{opacity:1;visibility:visible}
+        .cart-sidebar{position:fixed;top:0;right:-400px;width:400px;max-width:90%;height:100%;background:var(--card);z-index:2001;padding:2rem;transition:right .4s;border-left:2px solid var(--primary);display:flex;flex-direction:column}
+        .cart-sidebar.active{right:0}
+        .cart-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem;padding-bottom:1rem;border-bottom:1px solid rgba(255,255,255,.1)}
+        .close-cart{background:none;border:none;color:var(--text);font-size:1.5rem;cursor:pointer}
+        .cart-items{flex:1;overflow-y:auto}
+        .cart-item{display:flex;gap:1rem;padding:1rem;background:rgba(255,255,255,.05);border-radius:10px;margin-bottom:1rem}
+        .remove-item{background:none;border:none;color:#ff4444;cursor:pointer;font-size:1.2rem}
+        .cart-footer{border-top:1px solid rgba(255,255,255,.1);padding-top:1rem}
+        .cart-total{display:flex;justify-content:space-between;font-size:1.3rem;font-weight:700;margin-bottom:1rem}
+        .checkout-btn{width:100%;padding:1rem;background:linear-gradient(135deg,var(--primary),var(--secondary));border:none;border-radius:10px;color:#fff;font-weight:700;cursor:pointer}
+        .empty-cart{text-align:center;color:var(--text-muted);padding:3rem}
+        .notification{position:fixed;bottom:30px;right:30px;background:var(--card);border-left:4px solid var(--success);padding:1rem 1.5rem;border-radius:10px;transform:translateX(400px);transition:transform .4s;z-index:3000}
+        .notification.show{transform:translateX(0)}
+        footer{padding:3rem 5%;text-align:center;border-top:1px solid rgba(255,107,44,.2)}
+        .social-links{display:flex;justify-content:center;gap:1.5rem;margin-bottom:2rem}
+        .social-links a{width:50px;height:50px;border-radius:50%;background:var(--card);display:flex;align-items:center;justify-content:center;color:var(--text);text-decoration:none;font-size:1.3rem;border:1px solid rgba(255,107,44,.3);transition:all .3s}
+        .social-links a:hover{background:var(--primary)}
+        @media(max-width:768px){.landing h1{font-size:2.5rem}.detail-content{padding:1.5rem}.pricing-card.popular{transform:scale(1)}}
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+    <header>
+        <div class="logo" onclick="goHome()">MT MODS</div>
+        <button class="cart-btn" onclick="toggleCart()">🛒 <span id="cartCount">0</span></button>
+    </header>
+    <section class="landing" id="landing">
+        <h1>MT MODS</h1>
+        <p>Los mejores hacks para Free Fire los encuentras aquí</p>
+        <button class="ver-productos-btn" onclick="verProductos()">📦 VER PRODUCTOS</button>
+    </section>
+    <section class="products-list" id="productsList">
+        <h2 class="section-title">SELECCIONA UN PRODUCTO</h2>
+        <div class="products-grid">
+            <div class="product-card" onclick="showProduct('drip')">
+                <img src="https://kimi-web-img.moonshot.cn/img/mnt/kimi/upload/images(1).jpeg" alt="Drip" class="product-image">
+                <div class="product-info-card">
+                    <h3>💧 DRIP CLIENT</h3>
+                    <p>Sin root | Android | Anti-ban</p>
+                    <button class="ver-mas-btn">Ver planes →</button>
+                </div>
+            </div>
+            <div class="product-card" onclick="showProduct('flourite')">
+                <img src="https://kimi-web-img.moonshot.cn/img/mnt/kimi/upload/images%20(1)(1).jpeg" alt="Flourite" class="product-image">
+                <div class="product-info-card">
+                    <h3>🍎 PANEL FLUORITE</h3>
+                    <p>iPhone | iOS | Premium</p>
+                    <button class="ver-mas-btn">Ver planes →</button>
+                </div>
+            </div>
+            <div class="product-card" onclick="showProduct('hg')">
+                <img src="https://kimi-web-img.moonshot.cn/img/mnt/kimi/upload/IMG-20260408-WA0005(1).jpg" alt="HG" class="product-image">
+                <div class="product-info-card">
+                    <h3>⚡ HG CHEATS</h3>
+                    <p>Mod Menu | Android | Full</p>
+                    <button class="ver-mas-btn">Ver planes →</button>
+                </div>
+            </div>
+            <div class="product-card" onclick="showProduct('holograma')">
+                <div style="width:100%;height:300px;background:linear-gradient(135deg,#1a1a2e,#16213e);display:flex;align-items:center;justify-content:center;font-size:6rem">👻</div>
+                <div class="product-info-card">
+                    <h3>👻 HOLOGRAMA</h3>
+                    <p>Exclusivo | Invisible | Seguro</p>
+                    <button class="ver-mas-btn">Ver precio →</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="product-detail" id="productDetail">
+        <button class="back-btn" onclick="backToProducts()">← Volver a productos</button>
+        <div class="detail-container" id="detailContainer"></div>
+    </section>
+    <footer>
+        <div class="social-links"><a href="#">📱</a><a href="#">✈️</a><a href="#">💬</a><a href="#">🎵</a></div>
+        <p>&copy; 2024 MT MODS</p>
+    </footer>
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header"><h2>🛒 CARRITO</h2><button class="close-cart" onclick="toggleCart()">✕</button></div>
+        <div class="cart-items" id="cartItems"><div class="empty-cart"><p>Carrito vacío</p><p style="font-size:3rem">🛒</p></div></div>
+        <div class="cart-footer"><div class="cart-total"><span>Total:</span><span id="cartTotal">Bs 0.00</span></div><button class="checkout-btn" onclick="checkout()">COMPRAR</button></div>
+    </div>
+    <div class="notification" id="notification">✅ Agregado</div>
+    <script>
+        const products={drip:{name:'DRIP CLIENT',subtitle:'Sin Root | Android 5-14 | Anti-Ban Integrado',image:'https://kimi-web-img.moonshot.cn/img/mnt/kimi/upload/images(1).jpeg',features:['🛡️ Anti-Ban','📱 Sin Root','⚡ Optimizado','🎯 Aim Assist','🎨 UI Premium','🔧 Auto-Update'],plans:{'1d':{name:'1 Día',priceBOB:30,priceUSD:3},'7d':{name:'7 Días',priceBOB:70,priceUSD:7},'30d':{name:'Mensual',priceBOB:150,priceUSD:15,popular:true}}},flourite:{name:'PANEL FLUORITE',subtitle:'iPhone | iOS | Exclusivo para Apple',image:'https://kimi-web-img.moonshot.cn/img/mnt/kimi/upload/images%20(1)(1).jpeg',features:['🍎 iOS Compatible','🛡️ Anti-Ban','🎯 Alta Precisión','⚡ Estable','🔒 Seguro','📱 iPhone/iPad'],plans:{'1d':{name:'1 Día',priceBOB:60,priceUSD:6},'7d':{name:'7 Días',priceBOB:170,priceUSD:17},'30d':{name:'Mensual',priceBOB:270,priceUSD:27,popular:true}}},hg:{name:'HG CHEATS',subtitle:'Mod Menu Completo | Android | Full Features',image:'https://kimi-web-img.moonshot.cn/img/mnt/kimi/upload/IMG-20260408-WA0005(1).jpg',features:['🎮 Mod Menu','👁️ Wallhack','⚡ Speed Hack','🎯 AimKill','👻 Ghost Mode','📍 ESP Line'],plans:{'1d':{name:'1 Día',priceBOB:30,priceUSD:3},'10d':{name:'10 Días',priceBOB:80,priceUSD:8},'30d':{name:'Mensual',priceBOB:130,priceUSD:13,popular:true}}},holograma:{name:'HOLOGRAMA',subtitle:'Cliente Exclusivo | Invisible | Ultra Seguro',image:null,features:['👻 Invisible','🔒 Ultra Seguro','🛡️ Anti-Detect','⚡ Rápido','🎯 Preciso','✨ Exclusivo'],plans:{unico:{name:'Precio Único',priceBOB:170,priceUSD:17,popular:true}}}};
+        let cart=[],currentCurrency='BOB',currentProduct=null;
+        function verProductos(){document.getElementById('landing').style.display='none';document.getElementById('productsList').classList.add('show');window.scrollTo(0,0)}
+        function showProduct(id){const p=products[id];currentProduct=id;let html=`${p.image?`<img src="${p.image}" class="detail-image">`:`<div style="width:100%;height:300px;background:linear-gradient(135deg,#1a1a2e,#16213e);display:flex;align-items:center;justify-content:center;font-size:5rem">👻</div>`}<div class="detail-content"><div class="detail-header"><h2>${p.name}</h2><p style="color:var(--text-muted)">${p.subtitle}</p></div><div class="detail-features">${p.features.map(f=>`<span class="feature-tag">${f}</span>`).join('')}</div><div class="currency-toggle"><button class="currency-btn ${currentCurrency=='BOB'?'active':''}" onclick="setCurrency('BOB')">🇧🇴 BOB (Bs)</button><button class="currency-btn ${currentCurrency=='USD'?'active':''}" onclick="setCurrency('USD')">🇺🇸 USD ($)</button></div><div class="pricing-grid">${Object.entries(p.plans).map(([k,v])=>`<div class="pricing-card ${v.popular?'popular':''}">${v.popular?'<div class="popular-badge">🔥 POPULAR</div>':''}<div class="plan-duration">${v.name}</div><div class="plan-price" id="price-${k}">${currentCurrency=='BOB'?'Bs':'$'} ${currentCurrency=='BOB'?v.priceBOB:v.priceUSD}</div><div class="plan-converted" id="conv-${k}">${currentCurrency=='BOB'?`~$${v.priceUSD} USD`:`~Bs${v.priceBOB}`}</div><button class="select-btn" onclick="addToCart('${id}','${k}')">SELECCIONAR</button></div>`).join('')}</div></div>`;document.getElementById('detailContainer').innerHTML=html;document.getElementById('productsList').classList.remove('show');document.getElementById('productDetail').classList.add('show');window.scrollTo(0,0)}
+        function backToProducts(){document.getElementById('productDetail').classList.remove('show');document.getElementById('productsList').classList.add('show')}
+        function goHome(){document.getElementById('productDetail').classList.remove('show');document.getElementById('productsList').classList.remove('show');document.getElementById('landing').style.display='flex'}
+        function setCurrency(c){currentCurrency=c;document.querySelectorAll('.currency-btn').forEach(b=>b.classList.remove('active'));event.target.classList.add('active');if(currentProduct){Object.entries(products[currentProduct].plans).forEach(([k,v])=>{const pe=document.getElementById(`price-${k}`),ce=document.getElementById(`conv-${k}`);if(pe&&ce){pe.textContent=`${c=='BOB'?'Bs':'$'} ${c=='BOB'?v.priceBOB:v.priceUSD}`;ce.textContent=c=='BOB'?`~$${v.priceUSD} USD`:`~Bs${v.priceBOB}`}})}updateCart()}
+        function addToCart(prod,plan){const p=products[prod],pl=p.plans[plan],id=`${prod}-${plan}`,ex=cart.find(i=>i.id==id);if(ex){ex.qty++}else{cart.push({id,name:`${p.name} - ${pl.name}`,priceBOB:pl.priceBOB,priceUSD:pl.priceUSD,qty:1})}updateCart();showNotification(`${p.name} (${pl.name}) agregado al carrito`)}
+        function removeFromCart(id){cart=cart.filter(i=>i.id!=id);updateCart()}
+        function updateCart(){const c=document.getElementById('cartCount'),i=document.getElementById('cartItems'),t=document.getElementById('cartTotal'),totalQty=cart.reduce((s,it)=>s+it.qty,0);c.textContent=totalQty;if(cart.length==0){i.innerHTML='<div class="empty-cart"><p>Carrito vacío</p><p style="font-size:3rem">🛒</p></div>';t.textContent=currentCurrency=='BOB'?'Bs 0.00':'$ 0.00';return}i.innerHTML=cart.map(it=>`<div class="cart-item"><div style="font-size:2rem">🎮</div><div style="flex:1"><div style="font-weight:700">${it.name}</div><div style="color:var(--success)">${currentCurrency=='BOB'?'Bs':'$'} ${(currentCurrency=='BOB'?it.priceBOB:it.priceUSD)*it.qty} x${it.qty}</div></div><button class="remove-item" onclick="removeFromCart('${it.id}')">🗑️</button></div>`).join('');const total=cart.reduce((s,it)=>s+(currentCurrency=='BOB'?it.priceBOB:it.priceUSD)*it.qty,0);t.textContent=`${currentCurrency=='BOB'?'Bs':'$'} ${total.toFixed(2)}`}
+        function toggleCart(){document.getElementById('cartOverlay').classList.toggle('active');document.getElementById('cartSidebar').classList.toggle('active')}
+        function checkout(){if(cart.length==0)return;const total=cart.reduce((s,it)=>s+(currentCurrency=='BOB'?it.priceBOB:it.priceUSD)*it.qty,0);alert(`🎉 ¡Compra realizada!\n\n${cart.map(it=>`${it.name} x${it.qty}`).join('\n')}\n\nTotal: ${currentCurrency=='BOB'?'Bs':'$'} ${total.toFixed(2)}\n\nContacta a soporte para recibir tu producto.`);cart=[];updateCart();toggleCart()}
+        function showNotification(text){const n=document.getElementById('notification');n.textContent=`✅ ${text}`;n.classList.add('show');setTimeout(()=>n.classList.remove('show'),3000)}
+    </script>
+</body>
+</html>
